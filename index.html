@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="考点突击：408 与考研英语知识点闯关小游戏" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>考点突击 · 408 与英语知识闯关</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <div class="app">
+    <header class="hud">
+      <div class="hud-item">
+        <span class="hud-label">分数</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">连击</span>
+        <strong id="combo">0</strong>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">生命</span>
+        <strong id="lives" class="lives"></strong>
+      </div>
+      <button id="sound-toggle" class="sound-toggle" type="button" aria-label="音效开关">♪</button>
+    </header>
+
+    <div class="timer" aria-hidden="true">
+      <div class="timer-fill" id="timer-fill"></div>
+    </div>
+
+    <main class="stage">
+      <div class="subject-tag" id="subject">准备开始</div>
+      <h1 class="question" id="question">点下方开始，检验一下你的复习成果</h1>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </main>
+
+    <footer class="hint">
+      <span>键盘 <kbd>1</kbd>–<kbd>4</kbd> 选答案</span>
+      <span>答错扣一颗心</span>
+      <span>每题 15 秒</span>
+    </footer>
+  </div>
+
+  <div class="overlay" id="start-screen">
+    <div class="panel">
+      <p class="eyebrow">408 · 数学 · 英语</p>
+      <h2 class="panel-title">考点突击</h2>
+      <p class="panel-desc">
+        题目随机出，答得越快、连击越高，分数越多。<br />
+        三条命，答错一次扣一颗，看你能扛到第几题。
+      </p>
+      <ul class="rules">
+        <li><span>答对</span> 100 分 + 剩余秒数 × 5 + 连击 × 20</li>
+        <li><span>答错</span> 扣一颗心，连击清零</li>
+        <li><span>超时</span> 按答错处理</li>
+      </ul>
+      <button id="start-btn" class="primary-btn" type="button">开始闯关</button>
+      <p class="best-line">历史最高分：<strong id="best-score">0</strong></p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="result-screen">
+    <div class="panel">
+      <p class="eyebrow" id="result-eyebrow">闯关结束</p>
+      <h2 class="panel-title" id="result-title">再来一局？</h2>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <span>本局得分</span>
+          <strong id="result-score">0</strong>
+        </div>
+        <div class="result-item">
+          <span>答对题数</span>
+          <strong id="result-correct">0 / 0</strong>
+        </div>
+        <div class="result-item">
+          <span>正确率</span>
+          <strong id="result-rate">0%</strong>
+        </div>
+        <div class="result-item">
+          <span>最高连击</span>
+          <strong id="result-combo">0</strong>
+        </div>
+      </div>
+
+      <p class="best-line" id="result-best-line"></p>
+      <button id="restart-btn" class="primary-btn" type="button">再闯一次</button>
+    </div>
+  </div>
+
+  <script src="assets/questions.js"></script>
+  <script src="assets/game.js"></script>
+</body>
+</html>
